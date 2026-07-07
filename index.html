@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obedient to the Great Commission — The PCA's Church-Planting Story, 1973–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#17293E; --navy-2:#223B57; --slate:#3D5A7C; --slate-lt:#6E86A3;
+  --gold:#B08C3C; --gold-lt:#D8BC7A; --brick:#99503B;
+  --paper:#F7F5F0; --paper-2:#EFEBE2; --ink:#24313F; --ink-soft:#4C5A69;
+  --rule:#DAD4C6; --white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}
+.serif{font-family:'Libre Caslon Text',Georgia,serif}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--slate)}
+
+/* top bar */
+.topbar{background:var(--navy);color:#EDE7DA;padding:10px 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar span b{color:var(--gold-lt);font-weight:600}
+
+/* nav */
+nav.site{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.site .container{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto}
+nav.site .mark{font-family:'Libre Caslon Text',serif;font-weight:700;color:var(--navy);white-space:nowrap;font-size:1.02rem}
+nav.site .mark em{color:var(--gold);font-style:normal}
+nav.site a{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+nav.site a:hover,nav.site a:focus-visible{color:var(--navy);border-bottom-color:var(--gold);outline:none}
+
+/* hero */
+header.hero{background:linear-gradient(180deg,var(--navy) 0%, var(--navy-2) 100%);color:#F3EFE6;padding:72px 0 0}
+.hero h1{font-family:'Libre Caslon Text',serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;max-width:20ch;margin:14px 0 20px}
+.hero h1 .g{color:var(--gold-lt)}
+.hero .dek{max-width:62ch;color:#C9D3DF;font-size:1.06rem}
+.hero .founding{margin:34px 0 0;border-left:3px solid var(--gold);padding:6px 0 6px 20px;max-width:66ch}
+.hero .founding p{font-family:'Libre Caslon Text',serif;font-style:italic;font-size:1.14rem;color:#EAE3D2;line-height:1.55}
+.hero .founding cite{display:block;margin-top:8px;font-style:normal;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt)}
+.hero .statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.14);margin-top:56px;border-top:1px solid rgba(255,255,255,.14)}
+.hero .stat{background:var(--navy);padding:22px 24px}
+.hero .stat .n{font-family:'Libre Caslon Text',serif;font-size:1.9rem;font-weight:700;color:#fff}
+.hero .stat .n small{font-size:1.05rem;color:var(--gold-lt)}
+.hero .stat .l{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#9FB0C4;margin-top:2px}
+
+section{padding:76px 0}
+section h2{font-family:'Libre Caslon Text',serif;font-weight:700;font-size:clamp(1.55rem,3vw,2.15rem);color:var(--navy);margin:10px 0 14px;max-width:28ch}
+section .lede{max-width:70ch;color:var(--ink-soft);font-size:1.02rem;margin-bottom:8px}
+.alt{background:var(--paper-2)}
+.rule-num{display:flex;align-items:baseline;gap:14px}
+.rule-num .kicker{font-family:'Libre Caslon Text',serif;color:var(--gold);font-size:1.05rem;font-weight:700}
+
+/* chart panels */
+.panel{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:26px 26px 18px;margin-top:30px;box-shadow:0 1px 0 rgba(23,41,62,.05)}
+.panel .ptitle{font-weight:700;color:var(--navy);font-size:.95rem}
+.panel .psub{font-size:.82rem;color:var(--ink-soft);margin:2px 0 14px}
+.chartwrap{position:relative;height:430px}
+.chartwrap.short{height:320px}
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.tog{font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);padding:7px 14px;border-radius:20px;cursor:pointer}
+.tog[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tog:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.legendline{display:flex;gap:22px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-top:12px}
+.legendline .sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--navy);vertical-align:middle;margin-right:7px}
+.legendline .sw.gold{border-top:3px dotted var(--gold)}
+.legendline .sw.diamond{width:10px;height:10px;border:none;background:var(--gold);transform:rotate(45deg);margin-right:9px}
+.footnote{font-size:.78rem;color:var(--ink-soft);margin-top:14px;max-width:78ch}
+
+/* eras */
+.eras{display:grid;gap:14px;margin-top:34px}
+.era{background:var(--white);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.era>button{width:100%;display:flex;align-items:baseline;gap:18px;padding:20px 24px;background:none;border:none;cursor:pointer;text-align:left;font:inherit}
+.era>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.era .yrs{font-family:'Libre Caslon Text',serif;color:var(--gold);font-weight:700;font-size:1rem;min-width:120px}
+.era .etitle{font-family:'Libre Caslon Text',serif;font-weight:700;color:var(--navy);font-size:1.15rem;flex:1}
+.era .chev{color:var(--slate-lt);transition:transform .25s}
+.era.open .chev{transform:rotate(90deg)}
+.era .ebody{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.era.open .ebody{max-height:600px}
+.era .ebody p{padding:0 24px 22px;color:var(--ink-soft);max-width:82ch}
+@media (prefers-reduced-motion:reduce){.era .ebody{transition:none}.era .chev{transition:none}}
+
+/* scorecards */
+.cards{display:grid;gap:22px;margin-top:34px}
+.card{background:var(--white);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:6px;padding:26px 28px}
+.card h3{font-family:'Libre Caslon Text',serif;color:var(--navy);font-size:1.18rem;margin-bottom:2px}
+.card .adopted{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card .goal{color:var(--ink-soft);font-size:.95rem;margin:10px 0 6px;max-width:80ch}
+.meter{margin:16px 0 4px}
+.meter .mlabel{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink);font-weight:600;margin-bottom:5px}
+.meter .mlabel span:last-child{color:var(--ink-soft);font-weight:400}
+.meter .track{height:12px;background:var(--paper-2);border-radius:6px;position:relative;overflow:visible}
+.meter .fill{height:100%;border-radius:6px;background:var(--slate);position:relative}
+.meter .fill.over{background:var(--navy)}
+.meter .goalpin{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold);right:0}
+.meter .pct{font-size:.75rem;color:var(--ink-soft);margin-top:4px}
+.card .verdict{margin-top:14px;font-family:'Libre Caslon Text',serif;font-style:italic;color:var(--navy);font-size:.98rem;border-top:1px solid var(--rule);padding-top:12px}
+
+/* pipeline table */
+.ptable{width:100%;border-collapse:collapse;margin-top:30px;background:var(--white);border:1px solid var(--rule);font-size:.88rem}
+.ptable th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--gold)}
+.ptable td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
+.ptable tr:nth-child(even) td{background:#FBFAF6}
+.ptable td.dec{font-family:'Libre Caslon Text',serif;font-weight:700;color:var(--navy);white-space:nowrap;font-size:1rem}
+.ptable td.net b{color:var(--navy)}
+@media(max-width:760px){.ptable{display:block;overflow-x:auto}}
+
+/* leadership */
+.tenure{margin-top:34px}
+.trow{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.trow .who{font-weight:600;color:var(--navy);font-size:.92rem}
+.trow .who small{display:block;font-weight:400;color:var(--ink-soft);font-size:.78rem}
+.trow .barlane{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/53 - 1px),var(--rule) calc(100%/53 - 1px),var(--rule) calc(100%/53))}
+.trow .bar{position:absolute;top:4px;bottom:4px;background:var(--slate);border-radius:3px;min-width:8px}
+.trow .bar.interim{background:var(--gold-lt)}
+.trow .bar.current{background:var(--navy)}
+.trow .bar:hover,.trow .bar:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.taxis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-soft);grid-column:2;margin-top:2px}
+.tnote{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:18px 22px;margin-top:18px;font-size:.92rem;color:var(--ink-soft);min-height:74px}
+.tnote b{color:var(--navy)}
+
+/* org timeline */
+.orgline{margin-top:34px;border-left:2px solid var(--rule);padding-left:28px;display:grid;gap:26px;position:relative}
+.orgitem{position:relative}
+.orgitem::before{content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.orgitem .oy{font-family:'Libre Caslon Text',serif;font-weight:700;color:var(--navy);font-size:1.05rem}
+.orgitem p{color:var(--ink-soft);max-width:76ch;font-size:.95rem}
+
+/* sources */
+.sources{font-size:.88rem;color:var(--ink-soft)}
+.sources ul{list-style:none;display:grid;gap:8px;margin-top:20px}
+.sources li{padding-left:18px;position:relative}
+.sources li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+
+footer{background:var(--navy);color:#9FB0C4;padding:38px 0;font-size:.82rem}
+footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#EDE7DA}
+
+@media (max-width:720px){
+  .trow{grid-template-columns:1fr}
+  .taxis{grid-column:1}
+  .hero .statrow{grid-template-columns:1fr 1fr}
+  .chartwrap{height:340px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Presbyterian Church in America · <b>1973–2025</b></span>
+    <span>A documentary history from the General Assembly record</span>
+  </div>
+</div>
+
+<nav class="site" aria-label="Sections">
+  <div class="container">
+    <span class="mark">Obedient to the <em>Great Commission</em></span>
+    <a href="#arc">The Arc</a>
+    <a href="#eras">Eras</a>
+    <a href="#targets">Targets vs. Actual</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#evangelism">Evangelism</a>
+    <a href="#organization">Organization</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">Evangelism &amp; church planting in the PCA</p>
+    <h1>Fifty years of planting churches — and the <span class="g">goals the church set</span> along the way</h1>
+    <p class="dek">From a home-missions committee with one coordinator and a borrowed filing cabinet to a ten-year vision of 3,000 congregations, this is how the PCA's focus on evangelism and church planting has shifted: what each generation aimed at, what actually happened, how many plants survived, and who led the work.</p>
+    <div class="founding">
+      <p>"We are firmly persuaded that the more thoroughly Reformed a church is the more evangelistic it will be."</p>
+      <cite>Committee on Mission to the United States, adopted as the official position of the 1st General Assembly, 1973</cite>
+    </div>
+    <div class="statrow">
+      <div class="stat"><div class="n">260 <small>→ 1,667</small></div><div class="l">Churches, 1973–2024</div></div>
+      <div class="stat"><div class="n">41,232 <small>→ 400,751</small></div><div class="l">Members, 1973–2024</div></div>
+      <div class="stat"><div class="n">16 <small>→ 87</small></div><div class="l">Presbyteries</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Assembly-level growth targets set since 1977</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="arc">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">I.</span><p class="eyebrow">The arc of expansion</p></div>
+    <h2>What actually happened, year by year</h2>
+    <p class="lede">The navy line is the reported record. The gold diamonds are the targets the General Assembly adopted — with dotted lines tracing each goal from the year it was set to the year it was due. Toggle the series to compare.</p>
+    <div class="panel">
+      <div class="ptitle">Churches &amp; membership vs. adopted goals, 1973–2024</div>
+      <div class="psub">Statistics as reported to each General Assembly (1973–2018) and AC statistical years (2019–2024)</div>
+      <div class="toggles" role="group" aria-label="Chart series">
+        <button class="tog" id="tg-churches" aria-pressed="true">Churches</button>
+        <button class="tog" id="tg-members" aria-pressed="false">Total members</button>
+        <button class="tog" id="tg-presb" aria-pressed="false">Presbyteries</button>
+        <button class="tog" id="tg-goals" aria-pressed="true">Goal markers</button>
+      </div>
+      <div class="chartwrap"><canvas id="mainChart" role="img" aria-label="Line chart of PCA churches and membership from 1973 to 2024 with adopted goals shown as gold markers"></canvas></div>
+      <div class="legendline">
+        <span><span class="sw"></span>Reported actuals</span>
+        <span><span class="sw gold"></span>Goal trajectory (adoption → deadline)</span>
+        <span><span class="sw diamond"></span>Adopted target</span>
+      </div>
+      <p class="footnote">Membership figures before 1981 are communicant members; from 1981 onward the Assembly reported total membership (communicants, non-communicants, and ministers), which explains the step that year alongside the 1982 RPCES union. 2011–2012 are not listed in the Historical Center's index and are interpolated visually by the connecting line. The 2020 Assembly was not held (COVID-19); 2019–2024 points use the Administrative Committee's statistical years.</p>
+    </div>
+  </div>
+</section>
+
+<section id="eras" class="alt">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">II.</span><p class="eyebrow">Changes in direction</p></div>
+    <h2>Seven eras of home-mission strategy</h2>
+    <p class="lede">Each era brought a distinct theory of how churches get planted — from a national committee sending pastor-evangelists, to "radiating center" flagship churches, to assessment-center professionalism, to grass-roots networks, to today's pairing of vitality and multiplication.</p>
+    <div class="eras" id="eraList"></div>
+  </div>
+</section>
+
+<section id="targets">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">III.</span><p class="eyebrow">Targets vs. actual expansion</p></div>
+    <h2>What the Assembly aimed at — and what it hit</h2>
+    <p class="lede">Five times the General Assembly or its committees put a number on the future. The gold pin marks the target; the bar shows where the church actually landed by the deadline.</p>
+    <div class="cards" id="cardList"></div>
+  </div>
+</section>
+
+<section id="pipeline" class="alt">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">IV.</span><p class="eyebrow">The planting pipeline</p></div>
+    <h2>Plants started and plants that survived, decade by decade</h2>
+    <p class="lede">The PCA has never published a cohort ledger of church plants started versus plants that survived, so the record has to be reconstructed from what the minutes do report: net church counts, the size of the mission-church pipeline, documented annual starts, assessment-center numbers, and the occasional dissolution count. Read the last column as evidence, not as an official statistic.</p>
+    <table class="ptable">
+      <thead><tr><th>Decade</th><th>Churches</th><th>Documented planting activity</th><th>Survival &amp; success evidence</th></tr></thead>
+      <tbody>
+        <tr><td class="dec">1973–1982</td><td class="net">260 → 805<br><b>+545</b> (≈ +259 excluding the 1982 RPCES union)</td><td>Growth mixed congregations transferring from the PCUS with genuinely new works by presbyteries and MUS pastor-evangelists. In 1981 the PCA added 41 churches and lost 5 (net +36), with 56 mission churches on the rolls.</td><td>No cohort data was kept. The 1981 snapshot implies closures ran near 10–12% of additions in a typical year. The 1979 Assembly conceded the work was "hampered by its small work force."</td></tr>
+        <tr><td class="dec">1983–1992</td><td class="net">805 → 1,086<br><b>+281</b> vs. the adopted goal of +440 (64%)</td><td>MNA-connected new works ran roughly 40–45 a year: 43 in 1987 (17 of which reached self-support that same year), 39 GA-funded starts in 1989 plus about 8 daughter-church starts. Missions grew from 126 (1988) to 142 (1993).</td><td>Assessment centers were introduced precisely to raise success rates: 227 men assessed by 1988 with 152 (67%) recommended to plant; ~350 assessed by 1990 with ~210 (60%) recommended. Net gain equaled roughly two-thirds of documented gross starts.</td></tr>
+        <tr><td class="dec">1993–2002</td><td class="net">1,086 → 1,248<br><b>+162</b></td><td>The mission-church pipeline doubled, from 142 to 287 (2003). 1998 saw an unusual net gain of 48 churches in one year; in 2001, 22 of the 24 churches received into the PCA were newly organized plants.</td><td>Works were being started faster than they organized — a lengthening pipeline rather than rising failure. Church planting increasingly ran through presbyteries and local churches, so headquarters counts understate gross starts.</td></tr>
+        <tr><td class="dec">2003–2012</td><td class="net">1,248 → 1,474<br><b>+226</b> (congregations incl. missions: 1,565 → 1,777, +212)</td><td>About 42 mission churches were begun in 2012 alone, with over 300 planting projects in process; the PCA averaged roughly one newly organized church per month.</td><td>Attrition became visible: 2004 closed with a net loss of 22 churches as presbyteries dissolved struggling congregations in declining areas; 2012 recorded 6 dissolutions and 5 transfers out against ~42 starts. With ~40 starts and 12–23 organizations a year, roughly one-third to one-half of mission works eventually particularized; the rest closed, merged, or remained missions.</td></tr>
+        <tr><td class="dec">2013–2024</td><td class="net">1,494 → 1,667<br><b>+173</b></td><td>54 planters and 16 planting apprentices placed in 2017; five assessment centers evaluated 36 candidates in 2025. The mission-church stock fell from 347 (2016) to 289 (2023).</td><td>Organizations plus closures outpaced starts — the pipeline drained. Total congregations were nearly flat from 2018 to 2023 (1,927 → 1,934, +7), so recent growth in particular churches largely reflects missions graduating, not net multiplication. This is the arithmetic behind One Church, One Mission's 100-per-year requirement.</td></tr>
+      </tbody>
+    </table>
+    <p class="footnote">Method: church counts from the GA statistical record; mission-church counts from the Historical Center's five-year summaries and Stated Clerk growth reports; gross starts, assessment figures, and dissolution counts from MNA reports (1987–1990), Stated Clerk reports (2004, 2010–2014), and byFaith (2017–2026). Decade boundaries follow data availability. "Success rate" bands are the author's estimates from pipeline flows and are labeled as such.</p>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">V.</span><p class="eyebrow">Changes in leadership</p></div>
+    <h2>Coordinators of MUS &amp; MNA, 1973–present</h2>
+    <p class="lede">Ten men have held (or bridged) the coordinator's chair — which sits vacant of a permanent occupant today, with a search underway since late 2025. Select a bar to read what each tenure meant for the church-planting program.</p>
+    <div class="tenure" id="tenureRows"></div>
+    <div class="tnote" id="tenureNote"><b>Select a tenure bar</b> to see the story of that coordinator's era.</div>
+  </div>
+</section>
+
+<section id="evangelism">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">VI.</span><p class="eyebrow">The evangelism thread</p></div>
+    <h2>Evangelism in the established churches</h2>
+    <p class="lede">Planting was never the whole program. The 1973 mandate bound the committee to assist "existing churches ... in vigorous programs of evangelism and follow-up," and the 1982 Master Plan warned the church not to be lulled by transfer growth: "We must not be satisfied to see our denomination grow through the transfer of loyalties ... This may obscure the lack of a truly evangelistic emphasis." It commended the Presbyterian Evangelistic Fellowship and Evangelism Explosion by name and staffed an Evangelism &amp; Church Growth department to train congregations — 44 churches served in 1987 alone. In 1992 the department put the question directly: "May we start new churches but not be concerned about the outreach and growth of existing churches? The PCA has said no."</p>
+    <p class="lede">The founders measured evangelistic health in conversions: in 1973 it took 31 members to see one profession of faith; MNA celebrated improving that to 23-to-1 by 1987. Professions climbed with the church's size into the 2000s, then plateaued near 10,000 a year — so the ratio has quietly drifted back toward founding-era levels (roughly 32-to-1 by 2023) even as the denomination grew.</p>
+    <div class="panel">
+      <div class="ptitle">Total professions of faith reported, selected years</div>
+      <div class="psub">Adult professions plus professions by covenant children, where both were reported</div>
+      <div class="chartwrap short"><canvas id="profChart" role="img" aria-label="Bar chart of professions of faith in the PCA from 1973 to 2023"></canvas></div>
+      <p class="footnote">Sources: MUS/MNA evangelism department reports and Stated Clerk statistical summaries. The 1987 MNA report: "it took twenty-three PCA members to lead one other person to Christ... a very significant improvement from our first year, 1973, when it took thirty-one." By 2023 the comparable ratio was roughly 32 communicants per profession.</p>
+    </div>
+
+    <h2 style="margin-top:56px">The goals the church set for its own congregations</h2>
+    <p class="lede">Church planting got the headlines, but the Assembly and MNA also set measurable targets for evangelism inside established churches — and these fared no better than the planting goals.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="adopted">Adopted with the 1982 Master Plan · Horizon 1992</div>
+        <h3>Grow the established churches 4% a year</h3>
+        <p class="goal">The Definitive Goals assigned each growth stream a number: established congregations were to lift their growth from the historical 3% to 4% a year, contributing 55,000 of the decade's 120,000 targeted new communicants (alongside 35,000 from new churches and 30,000 from transfers).</p>
+        <p class="verdict">Verdict: total communicant growth 1982–1992 came to roughly 77,000 against the combined 120,000 target (64%) — the established-church stream, like the planting stream, undershot while the transfer stream held up.</p>
+      </div>
+      <div class="card">
+        <div class="adopted">Set by MNA church planting · 1988 · Horizon 1991</div>
+        <h3>300 congregations daughtering churches</h3>
+        <p class="goal">MNA called the mother/daughter model "one of the greatest strategies for planting new churches" and set out to grow the number of congregations involved from about 16 (1987) to roughly 300 by 1991 — an evangelism-through-multiplication goal aimed squarely at established churches.</p>
+        <p class="verdict">Verdict: dramatically unmet. MNA's own 1990 report estimated only "about seven or eight congregations" had daughtered a church that year — though the model it championed eventually became the PCA's normal way of planting.</p>
+      </div>
+      <div class="card">
+        <div class="adopted">MNA Prayer Project goal · early 1990s</div>
+        <h3>10,000 intercessors for evangelism and planting</h3>
+        <p class="goal">The Evangelism Department sought 10,000 individuals committed to regular prayer for church planting, church growth, and evangelism across the PCA.</p>
+        <p class="verdict">Verdict: about 6,500 enlisted (65%), drawn from 248 of the roughly 1,200 PCA churches and missions — meaning four of every five congregations had no one in the network.</p>
+      </div>
+      <div class="card">
+        <div class="adopted">Evangelism department projection · 1987 · Horizon 2000</div>
+        <h3>490,000 members by 2000, by conversion growth</h3>
+        <p class="goal">Extrapolating the PCA's 155% decadal growth rate, the Evangelism &amp; Church Growth department projected 490,000 members by 2000 — more aggressive than even Vision 2000's 400,000, premised on congregational evangelism holding its pace.</p>
+        <p class="verdict">Verdict: 306,156 by 2000 (62%). The 1990 churn numbers hint at why: 19,767 joined PCA rolls that year, but 13,215 were removed — two-thirds of the front door's traffic exited the back door.</p>
+      </div>
+    </div>
+    <p class="footnote">Structural note: for all the rhetoric, the Evangelism &amp; Church Growth department was small — budgeted around $100,000 a year in the early 1990s inside a multi-million-dollar MNA. From the mid-1990s the emphasis migrated into church revitalization consulting, renewal ministries (e.g., Embers to Flame), and eventually the "church vitality" frame that now shares top billing with planting.</p>
+  </div>
+</section>
+
+<section id="organization" class="alt">
+  <div class="container">
+    <div class="rule-num"><span class="kicker">VII.</span><p class="eyebrow">Changes in organization</p></div>
+    <h2>How the machinery was rebuilt, decade by decade</h2>
+    <div class="orgline">
+      <div class="orgitem"><div class="oy">1973 — Committee on Mission to the United States (MUS)</div><p>Created at the 1st GA with a deliberately limited mandate: promote work outside presbytery bounds "until such work can be integrated into the regular presbytery," cooperate with presbyteries, and never dictate to them. The committee received the assets and evangelists of the Presbyterian Evangelistic Fellowship and asked every presbytery and session to erect its own MUS committee.</p></div>
+      <div class="orgitem"><div class="oy">1977 — The Five-in-Five Campaign</div><p>The Assembly's first denominational capital campaign: $5 million in five years to put buildings under beginning churches, administered through MUS with a loan committee.</p></div>
+      <div class="orgitem"><div class="oy">1982 — Joining &amp; Receiving; MUS becomes MNA</div><p>The RPCES union brought two home-mission boards (National Presbyterian Missions and the Board of Home Ministries), churches in Canada, and staff including Don MacNair. A BCO amendment renamed the committee Mission to North America. The Five-in-Five fund became a permanent church-building fund, and a campus-ministries director was hired — the seed of Reformed University Ministries.</p></div>
+      <div class="orgitem"><div class="oy">1983–1987 — The departmental era</div><p>MNA organized into departments: Church Development (with assessment and church-growth consulting), Evangelism &amp; Church Growth, Ethnic Church Development (later MICAH), Mercy Ministries (directed part-time by TE Tim Keller), Campus Ministry (RUM), and Chaplains.</p></div>
+      <div class="orgitem"><div class="oy">1990s — Partnership over headquarters</div><p>Church planting migrated to presbyteries, local congregations, and joint ventures (Covenant Seminary's Midwest partnership; the western emphasis). MNA increasingly recruited, assessed, funded, and coached rather than directed.</p></div>
+      <div class="orgitem"><div class="oy">2001 — RUM becomes its own permanent committee</div><p>Campus ministry, grown up inside MNA since 1982, was made a full General Assembly committee (today's RUF) — narrowing MNA's portfolio to planting, renewal, and mercy.</p></div>
+      <div class="orgitem"><div class="oy">2002 — Five priorities of the Bland era</div><p>From centralization to grass-roots leadership; from networks to church-planting movements; from mono-cultural to multi-cultural; from the suburbs to the city; from complacency to compassion.</p></div>
+      <div class="orgitem"><div class="oy">2016–2021 — Vitality joins multiplication</div><p>Church renewal became a co-equal emphasis, with missional partnerships (disaster response, refugee and immigrant ministry, prison ministries, chaplaincies) formalized as MNA's third leg.</p></div>
+      <div class="orgitem"><div class="oy">2023 — One Church, One Mission</div><p>A ten-year framework pairing church vitality with church multiplication, published as "The Path Forward for Church Planting Vitality," with a target of 3,000 congregations by 2033.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="container sources">
+    <div class="rule-num"><span class="kicker">VIII.</span><p class="eyebrow">Sources &amp; method</p></div>
+    <h2>Where these numbers come from</h2>
+    <ul>
+      <li>Minutes of the General Assembly of the PCA, 1st (1973) through 26th (1998), PCA Historical Center digital archive — especially the MUS/MNA committee reports and committee-of-commissioners reports for 1973, 1977, 1979, 1982, 1987, 1988, 1990, 1992, 1994, 1996, and 1998.</li>
+      <li>"Actions of the General Assembly" summaries, 27th (1999) through 47th (2019), PCA Historical Center.</li>
+      <li>General Assembly index with per-year denominational statistics, PCA Historical Center (pcahistory.org/pca/ga).</li>
+      <li>PCA Administrative Committee Five-Year Statistical Summaries (2019–2023; 2020–2024) and byFaith statistical reporting, 2021–2025.</li>
+      <li>byFaith and MNA announcements on coordinator transitions (2021–2022) and the One Church, One Mission vision (2023–2024).</li>
+      <li>Membership basis: communicants through 1980; total membership (communicants, non-communicants, ministers) thereafter. Church counts exclude mission churches unless noted. Reporting is voluntary and compiled by the Stated Clerk's office.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span><b>Obedient to the Great Commission</b> · The PCA's church-planting story, 1973–2025</span>
+    <span>Compiled July 2026 from the General Assembly record</span>
+  </div>
+</footer>
+
+<script>
+const SERIES = [
+[1973,260,41232,16],[1974,346,55206,19],[1975,393,60134,21],[1976,405,62100,21],
+[1977,428,66461,21],[1978,440,73665,22],[1979,460,77008,22],[1980,487,80211,24],
+[1981,519,104218,25],[1982,805,151449,36],[1983,835,157896,37],[1984,853,170455,38],
+[1985,888,180392,40],[1986,924,190960,43],[1987,951,197575,43],[1988,957,211154,44],
+[1989,998,218015,47],[1990,1055,224821,49],[1991,1044,233770,50],[1992,1086,242560,54],
+[1993,1114,250551,54],[1994,1122,260885,56],[1995,1142,271263,56],[1996,1163,277899,56],
+[1997,1171,283381,57],[1998,1184,289906,58],[1999,1206,299055,58],[2000,1215,306156,60],
+[2001,1227,306784,63],[2002,1248,311817,64],[2003,1278,320400,64],[2004,1288,330182,67],
+[2005,1319,331126,70],[2006,1345,338873,74],[2007,1372,345582,76],[2008,1408,340852,76],
+[2009,1442,346408,77],[2010,1455,346814,79],[2013,1494,359834,81],[2014,1499,358516,81],
+[2015,1534,370332,82],[2016,1545,374161,85],[2017,1566,374736,86],[2018,1568,374736,86],
+[2019,1567,383721,88],[2020,1580,383338,88],[2021,1593,378389,88],[2022,1627,386345,88],
+[2023,1645,393528,88],[2024,1667,400751,87]];
+
+const GOALS = {
+  churches:[
+    {from:[1982,805],to:[1992,1245],label:"1982 goal: 440 new churches by 1992"},
+    {from:[1987,951],to:[2000,2000],label:"Vision 2000: 2,000 churches"},
+    {from:[2023,1994],to:[2033,3000],label:"One Church, One Mission: 3,000 congregations by 2033",congs:true}
+  ],
+  members:[
+    {from:[1987,197575],to:[2000,400000],label:"Vision 2000: 400,000 members"},
+    {from:[1992,242560],to:[2000,340000],label:"1992 Clerk projection: 340,000"}
+  ]
+};
+
+const NAVY=getCss('--navy'), SLATE=getCss('--slate'), GOLD=getCss('--gold'), RULE=getCss('--rule'), INK=getCss('--ink-soft');
+function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+Chart.defaults.font.family="'Public Sans',sans-serif";
+Chart.defaults.color=INK;
+
+const years = SERIES.map(r=>r[0]);
+function seriesPoints(idx){return SERIES.map(r=>({x:r[0],y:r[idx]}))}
+
+let show={churches:true,members:false,presb:false,goals:true};
+
+function goalDatasets(){
+  const ds=[];
+  if(!show.goals) return ds;
+  const add=(g,axis)=>{
+    ds.push({type:'line',label:g.label,yAxisID:axis,
+      data:[{x:g.from[0],y:g.from[1]},{x:g.to[0],y:g.to[1]}],
+      borderColor:GOLD,borderDash:[3,5],borderWidth:2,pointStyle:'rectRot',
+      pointRadius:[0,7],pointHoverRadius:[0,9],pointBackgroundColor:GOLD,pointBorderColor:GOLD,
+      isGoal:true});
+  };
+  if(show.churches) GOALS.churches.forEach(g=>add(g,'y'));
+  if(show.members) GOALS.members.forEach(g=>add(g,'y2'));
+  return ds;
+}
+
+function buildDatasets(){
+  const ds=[];
+  if(show.churches) ds.push({type:'line',label:'Churches',yAxisID:'y',data:seriesPoints(1),
+    borderColor:NAVY,backgroundColor:NAVY,borderWidth:2.5,pointRadius:0,pointHoverRadius:4,tension:.18});
+  if(show.members) ds.push({type:'line',label:'Total members',yAxisID:'y2',data:seriesPoints(2),
+    borderColor:SLATE,backgroundColor:SLATE,borderWidth:2.5,pointRadius:0,pointHoverRadius:4,tension:.18});
+  if(show.presb) ds.push({type:'line',label:'Presbyteries',yAxisID:'y3',data:seriesPoints(3),
+    borderColor:'#7d8ea3',backgroundColor:'#7d8ea3',borderDash:[6,4],borderWidth:1.8,pointRadius:0,pointHoverRadius:4,tension:.18});
+  return ds.concat(goalDatasets());
+}
+
+const mainChart=new Chart(document.getElementById('mainChart'),{
+  data:{datasets:buildDatasets()},
+  options:{
+    responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
+    scales:{
+      x:{type:'linear',min:1972,max:2034,ticks:{stepSize:5,callback:v=>v},grid:{color:RULE}},
+      y:{position:'left',title:{display:true,text:'Churches / congregations'},grid:{color:RULE},beginAtZero:true},
+      y2:{position:'right',display:false,title:{display:true,text:'Members'},grid:{drawOnChartArea:false},beginAtZero:true},
+      y3:{position:'right',display:false,grid:{drawOnChartArea:false},beginAtZero:true,title:{display:true,text:'Presbyteries'}}
+    },
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:NAVY,titleFont:{family:"'Libre Caslon Text',serif",size:13},
+        callbacks:{
+          title:items=>items[0].parsed.x,
+          label:c=>{
+            if(c.dataset.isGoal){return c.dataIndex===1?c.dataset.label:null}
+            return `${c.dataset.label}: ${c.parsed.y.toLocaleString()}`;
+          }
+        }
+      }
+    }
+  }
+});
+
+function refreshAxes(){
+  mainChart.options.scales.y.display=show.churches;
+  mainChart.options.scales.y2.display=show.members;
+  mainChart.options.scales.y3.display=show.presb && !show.members;
+  mainChart.data.datasets=buildDatasets();
+  mainChart.update();
+}
+[['tg-churches','churches'],['tg-members','members'],['tg-presb','presb'],['tg-goals','goals']].forEach(([id,key])=>{
+  const b=document.getElementById(id);
+  b.addEventListener('click',()=>{
+    show[key]=!show[key];
+    if(!show.churches&&!show.members&&!show.presb){show[key]=true;return}
+    b.setAttribute('aria-pressed',show[key]);
+    refreshAxes();
+  });
+});
+
+/* professions chart */
+const PROF=[[1973,976],[1974,1380],[1978,1946],[1983,3624],[1987,4630],[1988,5453],[1993,6909],[2003,10499],[2008,10335],[2012,9145],[2016,9729],[2017,9733],[2019,10075],[2020,8314],[2021,9153],[2022,8695],[2023,9500]];
+new Chart(document.getElementById('profChart'),{
+  type:'bar',
+  data:{labels:PROF.map(r=>r[0]),datasets:[{label:'Professions of faith',data:PROF.map(r=>r[1]),
+    backgroundColor:PROF.map(r=>r[0]<1999?SLATE:NAVY),borderRadius:2}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:{display:false}},y:{grid:{color:RULE},ticks:{callback:v=>v.toLocaleString()}}},
+    plugins:{legend:{display:false},tooltip:{backgroundColor:NAVY,callbacks:{label:c=>c.parsed.y.toLocaleString()+' professions'}}}}
+});
+
+/* eras accordion */
+const ERAS=[
+["1973–1981","Founding zeal: Mission to the United States","The 1st General Assembly created the Committee on Mission to the United States (MUS) and adopted, as its official position, the claim that 'the more thoroughly Reformed a church is the more evangelistic it will be.' The committee inherited the work of the Presbyterian Evangelistic Fellowship, approved an evangelistic radio ministry, and asked every presbytery and session to erect its own MUS committee — a deliberately grass-roots architecture. Growth was real but uneven: 260 churches at founding became 519 by 1981, while the office endured a coordinator vacancy, an interim, a relocation, and a full staff turnover in the late 1970s. The Five-in-Five campaign (1977) sought $5 million in five years for the buildings of beginning churches."],
+["1982–1986","A continental church: J&R and the birth of MNA","Joining & Receiving with the Reformed Presbyterian Church, Evangelical Synod (1982) added roughly 23,000 communicants and pushed the PCA from 519 to 805 churches in a single year — including congregations in Canada and across the North. The committee was renamed Mission to North America, absorbed the RPCES home-mission boards, and presented the 'MNA 2000' Master Plan built around 'Radiating Centers' — flagship urban churches seeding their regions. The 10th GA adopted Definitive Goals for the Decade: 440 new churches, a doubling of communicants, and ten new presbyteries by 1992. Campus ministry (the future RUF) and church-revitalization consulting entered the MNA portfolio."],
+["1987–1994","Vision 2000: the Gyger years","With Terry Gyger's arrival the 15th GA (1987) adopted the boldest target in PCA history: expect over 2,000 churches and 400,000 members by the year 2000 — and it called every agency to 'make faith plans now' for that growth. MNA professionalized church planting: 23 assessment centers screened about 350 candidates by 1990; a five-year western emphasis added 50+ congregations; MICAH ethnic ministries launched while the PCA worshiped in nine languages; a young Tim Keller directed mercy ministries. The denomination grew from 951 to 1,122 churches — an impressive run that was still far off the 8.2% annual pace the goal demanded."],
+["1995–1999","Reaffirmation and reality","Under Cortez Cooper the 24th GA (1996) reaffirmed 'establishing 2,000 churches and missions by the year 2000' — and instructed the Stated Clerk to tell the presbyteries that the biggest obstacle was financial resources. Church planting increasingly ran through local churches and presbyteries rather than the Atlanta office. The century closed at 1,206 churches and 299,055 members: sustained, respectable growth at roughly 2% a year, but well short of Vision 2000's arithmetic."],
+["1999–2016","Networks and grass roots: the Bland era","James Bland's seventeen years formalized what practice had already decided. MNA's stated priorities (2002) moved 'from centralization to grass-roots leadership, from networks to church planting movements, from primarily mono-cultural to multi-cultural, from emphasizing the suburbs to planting churches within the city, and from complacency to compassion.' Reformed University Ministries left MNA to become its own permanent committee (2001). Disaster relief became a signature ministry after the 2005 hurricanes. The PCA averaged roughly one newly organized church per month, crossed 300,000 members (2000) and 1,500 churches (2014), but also recorded its first-ever membership decline (reported 2008) and a visible plateau around 2010."],
+["2016–2021","Planting and renewal: the Hahn years","Paul Hahn made church renewal a co-equal emphasis with church planting — a tacit acknowledgment that net growth now depended as much on keeping churches healthy as on starting new ones — and organized MNA around missional partnerships: disaster response, refugee and immigrant ministry, prison ministry, chaplaincies, ESL. COVID-era disruption and internal controversy produced the modern era's weakest stretch: membership fell from 383,721 (2019) to 378,389 (2021) even as the church count kept inching upward."],
+["2021–2025","One Church, One Mission: the Ince era","Irwyn Ince — the PCA's first African-American committee coordinator — reframed the mission around 'church vitality and church multiplication feeding each other.' At the 50th Assembly (2023) MNA announced a ten-year vision to multiply from 1,994 to 3,000 congregations, the largest numeric target since 1987, backed by 'The Path Forward for Church Planting Vitality.' Membership rebounded to 400,751 in 2024, finally crossing the 400,000 line Vision 2000 set for the year 2000 — twenty-four years late. After a turbulent 2025 — controversy over MNA affinity-ministry events and, finally, his prayer of blessing at an August 31 service where a teaching elder announced his departure to the Roman Catholic Church — Ince resigned effective September 30, 2025; the permanent committee accepted the resignation while expressing gratitude for his four years of ministry."],
+["2025–present","Interim leadership and the search","Ruling Elder Steve Dowling — Marine Corps veteran and moderator of the 51st General Assembly — was appointed interim coordinator effective October 1, 2025, and was continued for another year by the 2026 Assembly while a search committee seeks MNA's next coordinator. The interim agenda has been institutional repair: new accounting protocols to unravel a multi-year financial problem, and a shift away from requiring most staff to raise their own personal support. The One Church, One Mission target of 3,000 congregations by 2033 remains on the books; it requires about 100 net congregations a year against a recent pace of 20–30 — and total congregations were nearly flat from 2018 to 2023."]
+];
+const eraList=document.getElementById('eraList');
+ERAS.forEach((e,i)=>{
+  const d=document.createElement('div');d.className='era'+(i===0?' open':'');
+  d.innerHTML=`<button aria-expanded="${i===0}"><span class="yrs">${e[0]}</span><span class="etitle">${e[1]}</span><span class="chev">›</span></button><div class="ebody"><p>${e[2]}</p></div>`;
+  d.querySelector('button').addEventListener('click',()=>{
+    const open=d.classList.toggle('open');
+    d.querySelector('button').setAttribute('aria-expanded',open);
+  });
+  eraList.appendChild(d);
+});
+
+/* scorecards */
+const CARDS=[
+{name:"The Five-in-Five Campaign",adopted:"Adopted 1977 · Horizon 1982",
+ goal:"$5 million in five years for buildings for beginning churches — the Assembly's first denominational capital campaign, reaffirmed in 1979 as 'the strong purpose of this General Assembly.'",
+ meters:[],verdict:"Outcome: by 1982 the need had become permanent, and the campaign was folded into an ongoing church-building loan fund — the ancestor of the Investors Fund for Building & Development."},
+{name:"Definitive Goals for This Decade",adopted:"Adopted by the 10th GA, 1982 · Horizon 1992",
+ goal:"One church organized per presbytery plus ten more each year (440 by 1992); communicants doubled from 115,000 to 235,228; one new presbytery per year.",
+ meters:[
+  {label:"New churches (net)",target:440,actual:281,note:"805 → 1,086 churches"},
+  {label:"Communicant members",target:235228,actual:191935,note:"reported 1992"},
+  {label:"New presbyteries",target:10,actual:18,note:"36 → 54"}],
+ verdict:"Verdict: the presbytery goal was nearly doubled; churches landed at 64% of target and communicant growth at 64% of the targeted gain."},
+{name:"Vision 2000",adopted:"Adopted by the 15th GA, 1987 · Reaffirmed 1996 · Horizon 2000",
+ goal:"'Anticipate that God may very well increase our number of churches to over 2,000 and our membership to over 400,000 by the year 2000' — with every committee and agency told to make faith plans for that growth.",
+ meters:[
+  {label:"Churches by 2000",target:2000,actual:1215,note:"~1,420 counting mission churches"},
+  {label:"Total members by 2000",target:400000,actual:306156,note:"400,000 finally reached in 2024"}],
+ verdict:"Verdict: 61% of the church goal (about 71% counting missions) and 77% of the membership goal. The 1996 Assembly named the constraint plainly: 'the biggest challenge to achievement of Vision 2000 is financial resources.'"},
+{name:"Stated Clerk trend projection",adopted:"Reported to the 20th GA, 1992 · Horizon 2000",
+ goal:"Simply extending the 1987–1992 trend: 1,625 churches and missions and 340,000 total members by 2000.",
+ meters:[
+  {label:"Churches & missions",target:1625,actual:1420,note:"approximate, 2000"},
+  {label:"Total members",target:340000,actual:306156,note:""}],
+ verdict:"Verdict: even the modest trend-line proved optimistic — growth decelerated through the 1990s."},
+{name:"One Church, One Mission",adopted:"Announced at the 50th GA, 2023 · Horizon 2033",
+ goal:"Multiply from 1,994 to 3,000 congregations in ten years — plant 1,000+ churches — with church vitality and church planting 'simultaneously feeding each other.'",
+ meters:[
+  {label:"Congregations by 2033",target:3000,actual:1950,note:"estimated churches + missions, year-end 2024",inflight:true}],
+ verdict:"In flight — now without a permanent coordinator. The goal requires roughly 100 net congregations per year; the recent pace has been 20–30, and total congregations were nearly flat from 2018 to 2023 (1,927 → 1,934). MNA's answer is the vitality-plus-multiplication pairing and 'The Path Forward for Church Planting Vitality.'"}
+];
+const cardList=document.getElementById('cardList');
+CARDS.forEach(c=>{
+  const div=document.createElement('div');div.className='card';
+  let meters='';
+  c.meters.forEach(m=>{
+    const pct=Math.min(100,Math.round(m.actual/m.target*100));
+    const over=m.actual>=m.target;
+    meters+=`<div class="meter">
+      <div class="mlabel"><span>${m.label}</span><span>${m.actual.toLocaleString()} of ${m.target.toLocaleString()}${m.note?' · '+m.note:''}</span></div>
+      <div class="track"><div class="fill${over?' over':''}" style="width:${pct}%"></div><div class="goalpin" title="target"></div></div>
+      <div class="pct">${over?'Target exceeded — '+Math.round(m.actual/m.target*100)+'%':(m.inflight?pct+'% of the way, nine years remaining':pct+'% of target at the deadline')}</div>
+    </div>`;
+  });
+  div.innerHTML=`<div class="adopted">${c.adopted}</div><h3>${c.name}</h3><p class="goal">${c.goal}</p>${meters}<p class="verdict">${c.verdict}</p>`;
+  cardList.appendChild(div);
+});
+
+/* leadership tenure bars */
+const TEN=[
+["Larry C. Mills",1973,1977,"First Coordinator, elected at the 1st General Assembly in December 1973 after giving his personal testimony to the floor. Inherited the assets, records, and commended evangelists of the Presbyterian Evangelistic Fellowship, and stood up a committee whose duty was to plant where no presbytery yet existed.",""],
+["Transition & interim",1977,1979,"The 7th GA (1979) commended an 'undermanned staff' through 'a difficult transition period, i.e., loss of a coordinator, an interim coordinator, a new coordinator, movement of the office, an entirely new staff.'","interim"],
+["J. Philip Clark",1979,1986,"Steadied MUS and gave it its first real strategy: the 1982 'MNA 2000' Master Plan and Radiating Centers concept (with Dr. William Read), the Definitive Goals for the Decade, and the integration of the RPCES home-mission boards after Joining & Receiving. Retired in 1986.",""],
+["Terry Gyger",1987,1994,"Arrived from Perimeter Church and immediately raised the church's sights: the 1987 Assembly adopted the 2,000-churches / 400,000-members expectation that became Vision 2000. Built assessment centers, the five-year western emphasis, MICAH ethnic ministries, and the Covenant Seminary Midwest partnership. Resigned at the 1994 GA to plant churches in Boston.",""],
+["Cortez A. Cooper Jr.",1995,1999,"A former GA moderator (1990). Presided over the 1996 reaffirmation of Vision 2000 as growth decelerated; the Assembly identified funding as the goal's biggest obstacle and leaned harder on presbytery-level giving.",""],
+["James C. Bland III",1999,2016,"Longest tenure in the committee's history. Codified the grass-roots turn: presbytery networks over headquarters programs, multicultural and city-center planting over suburban defaults, compassion ministries alongside evangelism. RUM departed (2001); disaster relief arrived (2005). The Assembly thanked God for 'the progress of MNA ministry from 1999 to 2016.'",""],
+["Paul Hahn",2016,2021,"Elected at the 44th GA. Balanced the portfolio across church planting, church renewal, and missional partnerships — 54 planters and 16 apprentices placed in a representative year — before departing in 2021.",""],
+["Brent Andersen",2021,2021,"Ruling elder; interim coordinator during the national search.","interim"],
+["Irwyn L. Ince Jr.",2021,2025,"Coordinator pro tempore from September 2021; elected at the 49th GA (2022) — the first African-American coordinator of a PCA committee or agency. Author of the One Church, One Mission vision and its 3,000-congregation target. Resigned effective September 30, 2025, following controversy over a prayer of blessing at a service where a teaching elder announced his departure to the Roman Catholic Church; the permanent committee thanked him for four years of ministry.",""],
+["Steve Dowling (interim)",2025,2026,"Ruling elder, 27-year Marine Corps veteran, and moderator of the 51st GA (2024). Appointed interim coordinator effective October 1, 2025, and continued by the 2026 Assembly. Leading accounting reforms and a new funding model while a search committee seeks the next coordinator.","current"]
+];
+const T0=1973,T1=2026;
+const rows=document.getElementById('tenureRows');
+const note=document.getElementById('tenureNote');
+TEN.forEach(t=>{
+  const row=document.createElement('div');row.className='trow';
+  const left=((t[1]-T0)/(T1-T0))*100, w=Math.max(1.5,((t[2]-t[1])/(T1-T0))*100);
+  row.innerHTML=`<div class="who">${t[0]}<small>${t[1]}–${t[2]===2026?'present':t[2]}</small></div>
+  <div class="barlane"><button class="bar ${t[4]}" style="left:${left}%;width:${w}%" aria-label="${t[0]}, ${t[1]} to ${t[2]===2026?'present':t[2]}"></button></div>`;
+  row.querySelector('.bar').addEventListener('click',()=>{
+    note.innerHTML=`<b>${t[0]} (${t[1]}–${t[2]===2026?'present':t[2]}).</b> ${t[3]}`;
+  });
+  rows.appendChild(row);
+});
+const axis=document.createElement('div');axis.className='trow';axis.style.border='none';
+axis.innerHTML=`<div></div><div class="taxis"><span>1973</span><span>1985</span><span>2000</span><span>2015</span><span>2026</span></div>`;
+rows.appendChild(axis);
+</script>
+</body>
+</html>
